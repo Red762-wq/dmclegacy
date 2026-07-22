@@ -1,4 +1,4 @@
-import logo from './logo.svg';
+// import logo from './logo.svg';
 import './App.css';
 import Addproducts from './components/Addproducts';
 import Getproducts from './components/Getproducts';
@@ -7,7 +7,7 @@ import Signin from './components/Signin';
 import Signup from './components/Signup';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.min.js';
-import { BrowserRouter,Route,Routes,Link } from 'react-router-dom';
+import { BrowserRouter,Route,Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 function App() {

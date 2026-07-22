@@ -4,10 +4,20 @@ import axios from 'axios'
 import Carousel from './Carousel';
 const Getproducts=()=>{
     let navigate = useNavigate();
-        // declare the state  
+        // declare the state 
+    const[visibleCount,setVisibleCount]=useState(8);     
+    const[search,setSearch]=useState("")    
     const [loading, setLoading] = useState("")
     const [products, setProducts] = useState([])
     const [error, setError] = useState("") 
+
+    const filtered_products = products.filter((item)=>
+     item.product_name.toLowerCase().includes(search.toLowerCase())||
+
+    item.product_description.toLowerCase().includes(search.toLowerCase())
+    
+    );
+
 
         // function to getp 
     const Getproducts = async () =>{
@@ -36,8 +46,13 @@ const Getproducts=()=>{
             {/* carousel goes here  */}
             <Carousel/>
             <h1 className="text-info text-center">war machines</h1>
+            <h1>{loading}</h1>
+            <h1>{error}</h1>
+            <div className="row justify-content-center mt-3 mb-3">
+                <input type="search" className="form-control w-50" placeholder='Search Products...'  onChange={(e)=>setSearch(e.target.value)} />
+            </div>
             {/* map the Products  */}
-            {products.map(singleproduct=>(
+            {filtered_products.slice(0,visibleCount).map(singleproduct=>(
 
                 <div className="col-md-3 text-center mb-4 ">
                 <div className='card shadow p-2 bg-warning width=70% height=70%'>
@@ -53,7 +68,12 @@ const Getproducts=()=>{
                 </div>
             </div>
             ))}
+            <div className="text-center mt-3">
+                {visibleCount<filtered_products.length&&(
+                  <button className='btn btn-danger' onClick={()=> setVisibleCount(visibleCount + 8)}>Load More</button>      
+                )}
             </div>
+        </div>
     )
 }
 export default Getproducts
