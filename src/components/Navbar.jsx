@@ -6,7 +6,7 @@ const Navbar = () => {
       <div class="col-md-12">
          <nav  class="navbar  navbar-expand-md bg-dark  ">
             {/* <!-- brand  --> */}
-             <a href="/" class="navbar-brand"><h1 class="text-danger"><b><img src="images/cr3.jpeg" alt="cr3" width="" class="bag"/></b></h1></a>
+             <a href="/" class="navbar-brand"><h1 class="text-danger"><b>DMC Legacy's</b></h1></a>
             {/* <!-- button --> */}
              <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarcollapse">
                <span class="navbar-toggler-icon"></span>
