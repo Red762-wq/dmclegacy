@@ -19,7 +19,8 @@ const Navbar = () => {
                      <a href="/signup"  class="nav-link text-light">SignUp</a>
                      <a href="/signin" class="nav-link text-light">SignIn</a>
                      <a href="/add" class="nav-link text-light"> ➕Product</a>
-                     <a href="/get" class="nav-link">🛍️</a>
+                     <a href="/get" class="nav-link text-light">🛍️Get</a>
+                     <a href="/Videos" class="nav-link text-light">📹videos</a>
                      {/* <a href="" class="nav-link"></a> */}
                   </div>
               </div>

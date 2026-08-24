@@ -10,6 +10,7 @@ import 'bootstrap/dist/js/bootstrap.min.js';
 import { BrowserRouter,Route,Routes } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import Videos from './components/Videos';
 function App() {
   return (
     <BrowserRouter> 
@@ -24,6 +25,8 @@ function App() {
           <Route path="/mpesa" element={<Mpesapayments/>}></Route>
           <Route path="/signin" element={<Signin/>}></Route>
           <Route path="/signup" element={<Signup/>}></Route>
+          <Route path="/videos" element={<Videos/>}></Route>
+
       </Routes>
       </header>
       {/* footer goes here  */}

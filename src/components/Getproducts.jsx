@@ -10,13 +10,25 @@ const Getproducts=()=>{
     const [loading, setLoading] = useState("")
     const [products, setProducts] = useState([])
     const [error, setError] = useState("") 
+    const [category,setCategory]= useState("All")
 
-    const filtered_products = products.filter((item)=>
+    const categories =[
+        "All",...new Set(products.map((item)=>item.product_category))
+    ];
+
+
+
+
+    const filtered_products = products.filter((item)=>{
+  const matchesSearch=      
      item.product_name.toLowerCase().includes(search.toLowerCase())||
-
-    item.product_description.toLowerCase().includes(search.toLowerCase())
-    
-    );
+    item.product_description.toLowerCase().includes(search.toLowerCase());
+  const matchesCategory=
+     category=="All"||
+     item.product_category==category;
+     
+  return matchesSearch && matchesCategory;   
+});
 
 
         // function to getp 
@@ -51,6 +63,22 @@ const Getproducts=()=>{
             <div className="row justify-content-center mt-3 mb-3">
                 <input type="search" className="form-control w-50" placeholder='Search Products...'  onChange={(e)=>setSearch(e.target.value)} />
             </div>
+
+
+        {/* category  */}
+        <div className="text-center mb-4">
+            {categories.map((item)=>(
+                <button 
+                key={item} 
+                className='btn btn-outline-success me-2 mb-2' 
+                onClick={()=>setCategory(item)}>
+                    {item}
+                </button>
+            ))}
+        </div>
+
+            <h3 className="text-center text-info  mb-4"> Selected Category:{categories}</h3>
+
             {/* map the Products  */}
             {filtered_products.slice(0,visibleCount).map(singleproduct=>(
 
